@@ -110,6 +110,15 @@
   .card .proofline b { color: var(--ink); }
   @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
 
+  /* Attribution diagram */
+  .loop { padding: 0 0 128px; }
+  .loop h2 { font-size: clamp(40px, 5vw, 64px); margin: 16px 0 24px; max-width: 14em; }
+  .loop .intro { max-width: 40em; margin: 0 0 48px; }
+  .loop figure { margin: 0 auto; padding: 0 24px; max-width: 1608px; }
+  .loop img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
+  @media (max-width: 999px) { .loop figure { max-width: 668px; } }
+  @media (max-width: 700px) { .loop figure { padding: 0; } .loop img { border-width: 2px 0; padding: 16px 12px; box-sizing: border-box; background: var(--paper); } }
+
   /* How I work */
   .how { padding: 96px 0; border-top: 8px solid var(--ink); border-bottom: 8px solid var(--ink); background: var(--white); }
   .how .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
@@ -236,7 +245,7 @@
           <li>KPI dashboards executives can read fast</li>
           <li>Insights that drive revenue at a higher ROI</li>
         </ul>
-        <p class="proofline"><b>Proof:</b> closed-loop attribution from GA4 and call tracking to NetSuite sales, in Klipfolio.</p>
+        <p class="proofline"><b>Proof:</b> closed-loop attribution from GA4 and call tracking to NetSuite sales, in Klipfolio. <a href="#attribution">See how it works</a>.</p>
       </div>
       <div class="card c3">
         <div class="label">NetSuite administrator</div>
@@ -250,6 +259,20 @@
       </div>
     </div>
   </div>
+</section>
+
+<section class="loop" id="attribution">
+  <div class="wrap">
+    <div class="label">How attribution works</div>
+    <h2>Every sale, traced to its ad.</h2>
+    <p class="intro">Web tracking alone misses sales that close on the phone. At ePlastics, I built a system that counts both and ties them to ad spend.</p>
+  </div>
+  <figure>
+    <picture>
+      <source media="(max-width: 999px)" srcset="/attribution-mobile.svg" width="620" height="1906">
+      <img src="/attribution-wide.svg" width="1560" height="715" loading="lazy" alt="Diagram of the attribution system. Someone clicks an ad. GA4 and Google Tag Manager track website visits, online sales and ad spend. Invoca tracks phone calls and which ad led to each one. NetSuite holds every order with actual revenue. All three feed Klipfolio, which matches each call to its NetSuite order, so a phone sale is credited to the ad that drove it. Dashboards show ROAS by channel, sales versus ad spend, and monthly reporting for leadership and finance.">
+    </picture>
+  </figure>
 </section>
 
 <section class="how">
