@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#EFE8DC">
 <title>Anthony Zazo | Marketing &amp; Systems Leader</title>
 <meta name="description" content="Marketing and NetSuite leader in San Diego. 18 years in B2B/B2C marketing. Doubled ROAS, built closed-loop attribution, and ran NetSuite as sole admin.">
 <meta property="og:title" content="Anthony Zazo | Marketing that pays for itself. NetSuite that fits how you work.">
@@ -32,7 +33,9 @@
   .dark :focus-visible { outline-color: var(--pink); }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
   .label { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-  h1, h2, .display { font-family: var(--display); text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.9; margin: 0; font-weight: 400; }
+  h1, h2, .display { font-family: var(--display); text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.9; margin: 0; font-weight: 400; text-wrap: pretty; }
+  .skip { position: absolute; left: 16px; top: -100px; z-index: 10; background: var(--ink); color: var(--paper); padding: 12px 16px; font-weight: 600; }
+  .skip:focus { top: 16px; }
 
   /* Nav */
   nav { border-bottom: 2px solid var(--ink); }
@@ -78,6 +81,7 @@
   /* Proof (dark) */
   .dark { background: var(--ink); color: var(--paper); }
   .dark a { color: var(--pink); }
+  .dark a:hover { color: var(--paper); }
   .proof { padding: 128px 0; position: relative; }
   .proof h2 { font-size: clamp(40px, 5vw, 64px); margin: 16px 0 64px; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
@@ -138,6 +142,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 
 <nav aria-label="Main">
   <div class="wrap">
@@ -160,7 +165,7 @@
       <svg class="crown" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 62 L14 14 L38 44 L60 6 L82 44 L106 12 L112 62 Z" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 60 C40 66 80 54 110 61" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>
       <h1>Marketing that pays for itself.
         <span class="line2">NetSuite that fits how you work.</span></h1>
-      <p class="lede">I'm Anthony Zazo. I've spent 18 years in B2B and B2C marketing, and 10 years as Director of Online Marketing and sole NetSuite admin at ePlastics. I tie ad spend to real sales, and I use NetSuite to automate reporting and everyday business processes, so teams get time back.</p>
+      <p class="lede">I’m Anthony Zazo. I’ve spent 18 years in B2B and B2C marketing, and 10 years as Director of Online Marketing and sole NetSuite admin at ePlastics. I tie ad spend to real sales, and I use NetSuite to automate reporting and everyday business processes, so teams get time back.</p>
       <div class="btns">
         <a class="btn btn-loud" href="mailto:anthonyzazo@gmail.com">Email me</a>
         <a class="btn btn-secondary" href="/Anthony-Zazo-Resume.pdf">Download resume</a>
@@ -170,7 +175,7 @@
     <div class="hero-art">
       <div class="photo-frame">
         <div class="sq" aria-hidden="true"></div>
-        <img src="/photo.jpg" alt="Anthony Zazo" width="900" height="900">
+        <img src="/photo.jpg" alt="Anthony Zazo" width="900" height="900" fetchpriority="high">
         <svg class="tri" viewBox="0 0 100 87" aria-hidden="true"><polygon points="50,0 100,87 0,87" fill="#111"/></svg>
       </div>
     </div>
@@ -211,7 +216,7 @@
   <div class="wrap">
     <div class="label">What I do</div>
     <h2>One person. Marketing and systems.</h2>
-    <p class="intro">Most teams hire for one or the other. I've run both, so your marketing numbers and your NetSuite numbers finally agree.</p>
+    <p class="intro">Most teams hire for one or the other. I’ve run both, so your marketing numbers and your NetSuite numbers finally agree.</p>
     <div class="cards">
       <div class="card c1">
         <div class="label">Marketing director</div>
@@ -249,16 +254,16 @@
 
 <section class="how">
   <div class="wrap">
-    <div class="display" aria-label="Do it. Test it. Measure it. Iterate.">
+    <h2 class="display">
       <span>Do it<span class="dot">.</span></span>
       <span>Test it<span class="dot">.</span></span>
       <span>Measure it<span class="dot">.</span></span>
       <span>Iterate<span class="dot">.</span></span>
-    </div>
+    </h2>
     <div class="text">
       <div class="label">How I work</div>
-      <p>I'm a hands-on leader for lean teams. I set the plan, then do the work myself: in the ad accounts, in NetSuite, and in the data.</p>
-      <p>I use AI and automation to cut manual work, and I'm training as an AI engineer through DataCamp.</p>
+      <p>I’m a hands-on leader for lean teams. I set the plan, then do the work myself: in the ad accounts, in NetSuite, and in the data.</p>
+      <p>I use AI and automation to cut manual work, and I’m training as an AI engineer through DataCamp.</p>
       <ul class="timeline">
         <li><span>ePlastics · Director of Online Marketing &amp; NetSuite Admin</span><span>2016–2026</span></li>
         <li><span>Gamma Scientific · Technical Marketing Manager</span><span>2011–2016</span></li>
@@ -274,7 +279,7 @@
   <div class="circle" aria-hidden="true"><svg class="circle-crown" viewBox="0 0 120 70"><path d="M8 62 L14 14 L38 44 L60 6 L82 44 L106 12 L112 62 Z" fill="none" stroke="#F27FB2" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 60 C40 66 80 54 110 61" fill="none" stroke="#F27FB2" stroke-width="5" stroke-linecap="round"/></svg></div>
   <div class="wrap">
     <div class="label">Contact</div>
-    <h2>Let's talk.</h2>
+    <h2>Let’s talk.</h2>
     <p>Open to full-time remote roles, contract work, or in-person roles in San Diego. Marketing director, marketing ops or NetSuite.</p>
     <div class="btns">
       <a class="btn btn-outline" href="mailto:anthonyzazo@gmail.com">Email me</a>
