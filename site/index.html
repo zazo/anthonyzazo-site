@@ -119,6 +119,29 @@
   @media (max-width: 999px) { .loop figure { max-width: 668px; } }
   @media (max-width: 700px) { .loop figure { padding: 0; } .loop img { border-width: 2px 0; padding: 16px 12px; box-sizing: border-box; background: var(--paper); } }
 
+  /* Games */
+  .games { padding: 128px 0; }
+  .games .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
+  .games .head { grid-column: 1 / -1; margin-bottom: 40px; }
+  .games h2 { font-size: clamp(40px, 5vw, 64px); margin: 16px 0 24px; max-width: 14em; }
+  .games .intro { max-width: 40em; margin: 0; }
+  .games .reel { grid-column: 1 / span 5; margin: 0; position: sticky; top: 24px; }
+  .games video { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 2px solid var(--paper); background: var(--ink); }
+  .games figcaption { color: var(--muted-dark); font-size: 14px; margin-top: 12px; }
+  .games .list { grid-column: 7 / span 6; display: grid; gap: 24px; }
+  .game { background: var(--paper); color: var(--ink); border: 2px solid var(--paper); border-top-width: 10px; }
+  .game.g1 { border-top-color: var(--pink); }
+  .game.g2 { border-top-color: var(--green); }
+  .game img { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--ink); }
+  .game .body { padding: 24px; }
+  .game .label { color: var(--muted); }
+  .game h3 { font-family: var(--display); text-transform: uppercase; font-weight: 400; font-size: 26px; line-height: 1; margin: 8px 0 16px; }
+  .game p { margin: 0 0 24px; font-size: 16px; }
+  .games .btn-secondary { color: var(--paper); }
+  .games .btn-secondary:hover { background: var(--cobalt); color: var(--white); }
+  .games :focus-visible { outline-color: var(--pink); }
+  @media (max-width: 900px) { .games .reel, .games .list { grid-column: 1 / -1; } .games .reel { max-width: 520px; position: static; } }
+
   /* How I work */
   .how { padding: 96px 0; border-top: 8px solid var(--ink); border-bottom: 8px solid var(--ink); background: var(--white); }
   .how .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
@@ -159,6 +182,7 @@
     <ul>
       <li class="hide-sm"><a href="#proof">Proof</a></li>
       <li class="hide-sm"><a href="#work">What I do</a></li>
+      <li class="hide-sm"><a href="#games">Games</a></li>
       <li class="hide-sm"><a href="#contact">Contact</a></li>
       <li><a class="btn btn-secondary btn-sm" href="/Anthony-Zazo-Resume.pdf">Resume</a></li>
     </ul>
@@ -274,6 +298,57 @@
     </picture>
   </figure>
 </section>
+
+<section class="games dark" id="games">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Side projects</div>
+      <h2>I turned my two jobs into games.</h2>
+      <p class="intro">Two browser games about the work I’ve done for years: marketing and NetSuite. I built both with Claude, and each one is a single HTML file that runs in your browser.</p>
+    </div>
+    <figure class="reel">
+      <video id="games-reel" src="/games-gameplay.mp4" poster="/games-poster.jpg" width="1080" height="1080" muted playsinline loop controls preload="none" aria-label="Gameplay of Funnel Defense and Close the Books, with captions built in"></video>
+      <figcaption>44 seconds of real gameplay from both games. No sound.</figcaption>
+    </figure>
+    <div class="list">
+      <article class="game g1">
+        <a href="https://anthony.marketing" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/funnel-defense.png" width="1200" height="630" loading="lazy" alt="Funnel Defense, a marketing game. Spend smart. Can you beat 4x ROAS?"></a>
+        <div class="body">
+          <div class="label">A marketing game</div>
+          <h3>Funnel Defense</h3>
+          <p>Tower defense for ad spend. Your budget is the currency, ad channels are the towers, and your score is ROAS. Phone leads stay invisible until you build attribution. Can you beat 4x?</p>
+          <a class="btn btn-secondary" href="https://anthony.marketing" target="_blank" rel="noopener">Play at anthony.marketing</a>
+        </div>
+      </article>
+      <article class="game g2">
+        <a href="https://anthony.business" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/close-the-books.png" width="1200" height="630" loading="lazy" alt="Close the Books, a month-end close game. Bank to NetSuite. Can you close by Day 3?"></a>
+        <div class="body">
+          <div class="label">A NetSuite game</div>
+          <h3>Close the Books</h3>
+          <p>Month-end close as a game. Match bank lines to NetSuite entries over five close days, and handle bank fees, duplicate payments and transposed amounts before time runs out. Can you close by Day 3? The companies and data are made up.</p>
+          <a class="btn btn-secondary" href="https://anthony.business" target="_blank" rel="noopener">Play at anthony.business</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var v = document.getElementById('games-reel');
+  if (!v || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var auto = true;
+  v.addEventListener('pause', function () { if (!v.dataset.offscreen) auto = false; });
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        delete v.dataset.offscreen;
+        if (auto) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      } else if (!v.paused) { v.dataset.offscreen = '1'; v.pause(); }
+    });
+  }, { threshold: 0.5 }).observe(v);
+})();
+</script>
 
 <section class="how">
   <div class="wrap">
