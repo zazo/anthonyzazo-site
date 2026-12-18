@@ -120,6 +120,23 @@
   @media (max-width: 700px) { .loop figure { padding: 0; } .loop img { border-width: 2px 0; padding: 16px 12px; box-sizing: border-box; background: var(--paper); } }
 
   /* Games */
+  /* Prototype */
+  .proto { padding: 112px 0; background: var(--white); border-top: 8px solid var(--ink); }
+  .proto .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
+  .proto .text { grid-column: 1 / span 5; }
+  .proto h2 { font-size: clamp(40px, 5vw, 64px); margin: 16px 0 24px; }
+  .proto .intro { margin: 0 0 24px; }
+  .proto ul { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+  .proto li { padding: 12px 0; border-bottom: 2px solid var(--ink); font-size: 17px; }
+  .proto li b { font-weight: 600; }
+  .proto .card { grid-column: 7 / span 6; background: var(--paper); border: 2px solid var(--ink); border-top: 10px solid var(--cobalt); }
+  .proto .card img { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--ink); }
+  .proto .card .body { padding: 24px; }
+  .proto .card .label { color: var(--muted); }
+  .proto h3 { font-family: var(--display); text-transform: uppercase; font-weight: 400; font-size: 26px; line-height: 1; margin: 8px 0 16px; }
+  .proto .card p { margin: 0 0 24px; font-size: 16px; }
+  @media (max-width: 900px) { .proto .text, .proto .card { grid-column: 1 / -1; } }
+
   .games { padding: 128px 0; }
   .games .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
   .games .head { grid-column: 1 / -1; margin-bottom: 40px; }
@@ -182,6 +199,7 @@
     <ul>
       <li class="hide-sm"><a href="#proof">Proof</a></li>
       <li class="hide-sm"><a href="#work">What I do</a></li>
+      <li class="hide-sm"><a href="#prototype">Prototype</a></li>
       <li class="hide-sm"><a href="#games">Games</a></li>
       <li class="hide-sm"><a href="#contact">Contact</a></li>
       <li><a class="btn btn-secondary btn-sm" href="/Anthony-Zazo-Resume.pdf">Resume</a></li>
@@ -297,6 +315,31 @@
       <img src="/attribution-wide.svg" width="1560" height="715" loading="lazy" alt="Diagram of the attribution system. Someone clicks an ad. GA4 and Google Tag Manager track website visits, online sales and ad spend. Invoca tracks phone calls and which ad led to each one. NetSuite holds every order with actual revenue. All three feed Klipfolio, which matches each call to its NetSuite order, so a phone sale is credited to the ad that drove it. Dashboards show ROAS by channel, sales versus ad spend, and monthly reporting for leadership and finance.">
     </picture>
   </figure>
+</section>
+
+<section class="proto" id="prototype">
+  <div class="wrap">
+    <div class="text">
+      <div class="label">Prototype</div>
+      <h2>What should sales do next?</h2>
+      <p class="intro">Most accounts never get a close look. A next best action engine checks every account against what it’s doing right now, then picks the action worth the most: a sales call, a nurture email, a customer success check-in, or nothing yet.</p>
+      <ul>
+        <li><b>Signals in.</b> Web visits, intent data, usage and support tickets add up per product.</li>
+        <li><b>Rules first.</b> No offers to an angry customer, a site we can’t serve, or someone contacted too often.</li>
+        <li><b>Every action priced.</b> Lift × value − cost. Scarce seller time goes where it adds the most.</li>
+        <li><b>Proof, not credit.</b> A holdout group shows what the engine caused, not just what it touched.</li>
+      </ul>
+    </div>
+    <article class="card">
+      <a href="https://signaltonext.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/signal-to-next.png" width="1200" height="630" loading="lazy" alt="Signal to Next, a next best action prototype. Which accounts should we act on, and how?"></a>
+      <div class="body">
+        <div class="label">A next best action prototype</div>
+        <h3>Signal to Next</h3>
+        <p>A working demo with made-up accounts for a B2B network provider. Add a signal and watch the recommendation change, drag the seller-hours slider to see who gets a sales call, and run a simulated pilot against a holdout. Built with Claude.</p>
+        <a class="btn btn-primary" href="https://signaltonext.com" target="_blank" rel="noopener">Try it at signaltonext.com</a>
+      </div>
+    </article>
+  </div>
 </section>
 
 <section class="games dark" id="games">
